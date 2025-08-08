@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sintaxes & Flags - Guia Completo para Suporte Técnico</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      background-color: #f9fafb;
+      color: #1e293b;
+      max-width: 960px;
+      margin: auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: "Montserrat", sans-serif;
+      color: #2563eb;
+      margin-bottom: 0.8rem;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      border-bottom: 3px solid #60a5fa;
+      padding-bottom: 0.3rem;
+      margin-top: 2rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+    }
+
+    p.intro {
+      font-size: 1.15rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+
+    ul {
+      margin-left: 1.3rem;
+      margin-bottom: 1.2rem;
+      user-select: text;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    pre {
+      background-color: #e0e7ff;
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      user-select: text;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.7rem 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #3b82f6;
+      color: white;
+      user-select: none;
+    }
+
+    a.btn-secondary {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    a.btn-secondary:hover,
+    a.btn-secondary:focus {
+      background-color: #1e40af;
+      outline: none;
+    }
+
+    nav {
+      background-color: #1e293b;
+      padding: 10px 20px;
+      margin-bottom: 2rem;
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav ul li a {
+      color: #f3f4f6;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus,
+    nav ul li a.active {
+      background-color: #3b82f6;
+      outline: none;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      user-select: none;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav role="navigation" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="powershell.html">PowerShell</a></li>
+      <li><a href="cmd.html">CMD</a></li>
+      <li><a href="executar.html">Executar</a></li>
+      <li><a href="redes.html">Redes</a></li>
+      <li><a href="sintaxes.html" class="active" aria-current="page">Sintaxes & Flags</a></li>
+      <li><a href="linux.html">Linux</a></li>
+      <li><a href="nmap.html">Nmap</a></li>
+    </ul>
+  </nav>
+
+  <main role="main" tabindex="-1">
+    <h1>Sintaxes & Flags - Guia Completo para Suporte Técnico</h1>
+
+    <p class="intro">
+      Entender sintaxes e flags é fundamental para dominar comandos em qualquer terminal. Esta página explica o que são, como funcionam, e mostra exemplos práticos nos principais ambientes: CMD, PowerShell, Linux e Nmap.
+    </p>
+
+    <!-- 1. O que é Sintaxe? -->
+    <section id="o-que-e-sintaxe" class="tutorial-section">
+      <h2>1. O que é Sintaxe?</h2>
+      <p>
+        Sintaxe é a estrutura e forma correta que um comando deve ter para ser entendido e executado pelo sistema. Assim como numa linguagem humana, a sintaxe define a ordem das palavras, parâmetros, e opções que um comando aceita.
+      </p>
+      <p>
+        Exemplo básico no CMD:
+      </p>
+      <pre><code>ping [opções] <endereço></code></pre>
+      <p>Onde:</p>
+      <ul>
+        <li><code>ping</code> é o comando.</li>
+        <li><code>[opções]</code> são parâmetros opcionais (flags) para modificar o comportamento.</li>
+        <li><code>&lt;endereço&gt;</code> é o alvo para o comando executar.</li>
+      </ul>
+    </section>
+
+    <!-- 2. O que são Flags? -->
+    <section id="o-que-sao-flags" class="tutorial-section">
+      <h2>2. O que são Flags?</h2>
+      <p>
+        Flags (também chamadas de parâmetros, opções, switches) são elementos opcionais usados em comandos para alterar ou controlar seu funcionamento. Geralmente são precedidas por um hífen (-) ou barra (/) dependendo do sistema.
+      </p>
+      <p>
+        Exemplo no CMD:
+      </p>
+      <pre><code>ping -n 4 google.com</code></pre>
+      <p>
+        Aqui, <code>-n 4</code> é uma flag que indica para enviar 4 pacotes no teste.
+      </p>
+      <p>
+        No PowerShell e Linux, flags normalmente começam com hífen simples (-) ou duplo (--) para opções longas:
+      </p>
+      <pre><code>Get-Process -Name "explorer"
+ls -l --human-readable</code></pre>
+    </section>
+
+    <!-- 3. Como ler sintaxes e flags -->
+    <section id="como-ler-sintaxe" class="tutorial-section">
+      <h2>3. Como Ler Sintaxes e Flags</h2>
+      <ul>
+        <li><strong>Comando principal:</strong> Nome do programa/ferramenta a executar.</li>
+        <li><strong>Parâmetros obrigatórios:</strong> valores ou argumentos que o comando precisa para funcionar.</li>
+        <li><strong>Flags/opções:</strong> modificam o comportamento do comando, podem ser opcionais ou obrigatórias.</li>
+        <li><strong>Colchetes [ ]:</strong> indicam que o conteúdo é opcional.</li>
+        <li><strong>Chaves { }:</strong> indicam que é obrigatório escolher uma entre as opções.</li>
+        <li><strong>Reticências (...):</strong> indicam que o item pode ser repetido.</li>
+      </ul>
+      <p>Exemplo: <code>ping [-n número] &lt;endereço&gt;</code></p>
+      <p>Significa que o parâmetro <code>-n</code> com um número é opcional, e o endereço é obrigatório.</p>
+    </section>
+
+    <!-- 4. Exemplos detalhados -->
+    <section id="exemplos-detalhados" class="tutorial-section">
+      <h2>4. Exemplos Detalhados de Sintaxes e Flags</h2>
+
+      <h3>4.1 CMD - ping</h3>
+      <pre><code>ping [-t] [-a] [-n <contagem>] [-l <tamanho>] [-4] [-6] <destino></code></pre>
+      <table>
+        <thead>
+          <tr><th>Flag</th><th>Descrição</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>-t</td><td>Pinga o destino até interromper manualmente (Ctrl+C)</td></tr>
+          <tr><td>-a</td><td>Resolve o endereço IP para nome do host</td></tr>
+          <tr><td>-n &lt;contagem&gt;</td><td>Número de pacotes a enviar</td></tr>
+          <tr><td>-l &lt;tamanho&gt;</td><td>Tamanho do pacote em bytes</td></tr>
+          <tr><td>-4</td><td>Força o uso do IPv4</td></tr>
+          <tr><td>-6</td><td>Força o uso do IPv6</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.2 PowerShell - Get-Process</h3>
+      <pre><code>Get-Process [-Name] &lt;string[]&gt; [-Id] &lt;int[]&gt; [-ComputerName] &lt;string[]&gt; [-FileVersionInfo] [-Module] [-IncludeUserName] [-Verbose] [-Debug]</code></pre>
+      <p>Exemplo de uso:</p>
+      <pre><code>Get-Process -Name "explorer"</code></pre>
+      <p>Algumas flags:</p>
+      <ul>
+        <li><code>-Name</code>: filtra processos pelo nome</li>
+        <li><code>-Id</code>: filtra pelo ID do processo</li>
+        <li><code>-Verbose</code>: mostra detalhes extras da execução</li>
+        <li><code>-Debug</code>: ativa o modo debug</li>
+      </ul>
+
+      <h3>4.3 Linux - ls</h3>
+      <pre><code>ls [opções] [arquivos]</code></pre>
+      <p>Exemplo:</p>
+      <pre><code>ls -l --human-readable /home</code></pre>
+      <table>
+        <thead>
+          <tr><th>Flag</th><th>Descrição</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>-l</td><td>Lista detalhada (permissões, dono, tamanho, data)</td></tr>
+          <tr><td>-a</td><td>Lista todos os arquivos, incluindo ocultos</td></tr>
+          <tr><td>--human-readable</td><td>Mostra tamanhos em KB, MB, GB</td></tr>
+          <tr><td>-R</td><td>Lista recursivamente subdiretórios</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.4 Nmap - varredura básica</h3>
+      <pre><code>nmap [opções] <alvo></code></pre>
+      <p>Exemplo:</p>
+      <pre><code>nmap -sS -p 1-1024 -v 192.168.0.1</code></pre>
+      <table>
+        <thead>
+          <tr><th>Flag</th><th>Descrição</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>-sS</td><td>Varredura TCP SYN stealth</td></tr>
+          <tr><td>-p 1-1024</td><td>Escaneia portas de 1 a 1024</td></tr>
+          <tr><td>-v</td><td>Modo verbose, mais detalhes na saída</td></tr>
+          <tr><td>-O</td><td>Detecta sistema operacional do alvo</td></tr>
+          <tr><td>-A</td><td>Ativa detecção avançada (OS, versão, scripts)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <a href="index.html" class="btn-secondary" aria-label="Voltar para Home">← Voltar para Home</a>
+  </main>
+
+  <footer>
+    <p>© 2025 Suporte Técnico | Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

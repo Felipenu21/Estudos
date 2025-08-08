@@ -1,0 +1,258 @@
+/* Reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; padding: 0;
+  font-family: 'Open Sans', sans-serif;
+  background: #000000; /* fundo preto sólido */
+  color: #b0b0b0; /* cinza claro para texto */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  font-size: 14px; /* tamanho menor e mais profissional */
+}
+
+/* Links */
+a {
+  color: #7aa7d9;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+a:hover, a:focus {
+  color: #4a6fb1;
+  outline: none;
+}
+
+/* Navbar fixa no topo */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: #121212; /* preto quase puro */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.8rem;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+nav .logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #6b8ac8;
+  letter-spacing: 1.6px;
+  user-select: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  font-weight: 600;
+  font-size: 0.875rem; /* 14px */
+}
+
+nav ul li a {
+  color: #b0b0b0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  user-select: none;
+  display: inline-block;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active,
+nav ul li a:focus {
+  background-color: #375a9d;
+  color: #e1e1e1;
+  font-weight: 700;
+  outline: none;
+  box-shadow: 0 0 6px #375a9dcc;
+}
+
+/* Hero Section */
+header.hero {
+  margin-top: 56px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: #111111;
+  text-align: center;
+  flex-direction: column;
+  border-radius: 0 0 40px 40px;
+  color: #d0d0d0;
+  user-select: none;
+}
+
+header.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 8px #4a6fb1cc;
+}
+
+header.hero p.subtitle {
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: #a0a0a0;
+  line-height: 1.4;
+}
+
+header.hero .btn-primary {
+  background: #375a9d;
+  color: #e1e1e1;
+  padding: 0.75rem 2rem;
+  border-radius: 32px;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 5px 14px #2f4f87cc;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  user-select: none;
+}
+header.hero .btn-primary:hover,
+header.hero .btn-primary:focus {
+  background: #4a6fb1;
+  box-shadow: 0 7px 20px #4a6fb1cc;
+  color: #f0f0f0;
+  outline: none;
+}
+
+/* Main Content */
+main.content {
+  padding: 3rem 2rem 5rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  color: #ccc; /* cinza claro */
+  user-select: text;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+main.content h2.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #5a7bb8;
+  user-select: none;
+}
+
+/* Cards container */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 1.8rem 1.6rem;
+  box-shadow: 0 3px 14px rgba(55, 90, 157, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  color: #d0d0d0;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 28px rgba(55, 90, 157, 0.95);
+  outline: none;
+}
+
+.card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #7aa7d9;
+  margin-bottom: 0.8rem;
+  user-select: none;
+}
+
+.card p {
+  flex-grow: 1;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #a0a0a0;
+  margin-bottom: 1.8rem;
+  user-select: text;
+}
+
+.card a.btn-secondary {
+  text-align: center;
+  background: #375a9d;
+  color: #dcdcdc;
+  padding: 0.6rem 1.4rem;
+  border-radius: 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #375a9dcc;
+  user-select: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  display: inline-block;
+}
+.card a.btn-secondary:hover,
+.card a.btn-secondary:focus {
+  background: #4a6fb1;
+  box-shadow: 0 6px 18px #4a6fb1cc;
+  outline: none;
+}
+
+/* Footer */
+footer {
+  background: #121212;
+  color: #7a7a7a;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  user-select: none;
+  box-shadow: inset 0 1px 6px #1a1a1a;
+  font-weight: 500;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  header.hero h1 {
+    font-size: 2rem;
+  }
+  header.hero p.subtitle {
+    font-size: 0.9rem;
+  }
+  main.content {
+    padding: 2rem 1.5rem 3rem;
+    font-size: 0.9rem;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  nav ul {
+    gap: 1rem;
+  }
+  nav {
+    padding: 0 1rem;
+  }
+}

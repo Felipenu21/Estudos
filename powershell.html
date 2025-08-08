@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PowerShell - Guia Completo para Suporte Técnico</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      line-height: 1.6;
+      background-color: #f9fafb;
+      color: #1e293b;
+      padding: 20px;
+      max-width: 960px;
+      margin: auto;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Montserrat", sans-serif;
+      margin-bottom: 0.8rem;
+      color: #2563eb;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      border-bottom: 3px solid #60a5fa;
+      padding-bottom: 0.3rem;
+      margin-top: 2rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+    }
+
+    p.intro {
+      font-size: 1.15rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+
+    ul {
+      margin-left: 1.3rem;
+      margin-bottom: 1.2rem;
+      user-select: text;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    pre {
+      background-color: #e0e7ff;
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      user-select: text;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+
+    th,
+    td {
+      padding: 0.7rem 1rem;
+      border: 1px solid #ddd;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #3b82f6;
+      color: white;
+      user-select: none;
+    }
+
+    a.btn-secondary {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    a.btn-secondary:hover,
+    a.btn-secondary:focus {
+      background-color: #1e40af;
+      outline: none;
+    }
+
+    /* Navegação simples */
+    nav {
+      background-color: #1e293b;
+      padding: 10px 20px;
+      margin-bottom: 2rem;
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav ul li a {
+      color: #f3f4f6;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus,
+    nav ul li a.active {
+      background-color: #3b82f6;
+      outline: none;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      user-select: none;
+    }
+
+    /* Responsivo */
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav role="navigation" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="powershell.html" class="active" aria-current="page">PowerShell</a></li>
+      <li><a href="cmd.html">CMD</a></li>
+      <li><a href="executar.html">Executar</a></li>
+      <li><a href="redes.html">Redes</a></li>
+      <li><a href="sintaxes.html">Sintaxes & Flags</a></li>
+      <li><a href="linux.html">Linux</a></li>
+      <li><a href="nmap.html">Nmap</a></li>
+    </ul>
+  </nav>
+
+  <main role="main" tabindex="-1">
+    <h1>PowerShell - Guia Completo para Suporte Técnico</h1>
+
+    <p class="intro">
+      O PowerShell é uma shell e linguagem de script baseada em .NET que permite administrar sistemas Windows de forma poderosa e automatizada. Este guia cobre desde a sintaxe básica até comandos e scripts avançados para suporte técnico.
+    </p>
+
+    <!-- 1. Estrutura e Sintaxe -->
+    <section id="estrutura-e-sintaxe" class="tutorial-section">
+      <h2>1. Estrutura e Sintaxe dos Comandos PowerShell</h2>
+      <p>Os comandos são chamados <strong>cmdlets</strong> e seguem a estrutura:</p>
+      <pre><code>Verbo-Substantivo [-Parâmetros] [Valores]</code></pre>
+      <p>Exemplo:</p>
+      <pre><code>Get-Process -Name notepad</code></pre>
+
+      <p><strong>Componentes:</strong></p>
+      <ul>
+        <li><code>Verbo</code>: ação, ex: Get, Set, Remove, Start, Stop, Test.</li>
+        <li><code>Substantivo</code>: objeto do comando, ex: Process, Service, Item.</li>
+        <li><code>Parâmetros</code>: modificadores do comando, com valores ou flags (switches).</li>
+      </ul>
+
+      <p><strong>Parâmetros:</strong> usados com hífen <code>-</code>, podem ser:</p>
+      <ul>
+        <li><strong>Obrigatórios</strong> ou <strong>Opcionais</strong></li>
+        <li><strong>Switches</strong>: ativam opções, ex: <code>-Force</code>, <code>-Recurse</code> (não precisam de valor)</li>
+        <li><strong>Com valor</strong>: ex: <code>-Name "notepad"</code></li>
+      </ul>
+
+      <p>Exemplo com múltiplos parâmetros:</p>
+      <pre><code>Get-ChildItem -Path "C:\Temp" -Recurse -Force</code></pre>
+    </section>
+
+    <!-- 2. Principais Cmdlets -->
+    <section id="principais-cmdlets" class="tutorial-section">
+      <h2>2. Principais Cmdlets para Suporte Técnico</h2>
+      <table>
+        <thead>
+          <tr><th>Cmdlet</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Get-Process</code></td>
+            <td>Lista processos em execução</td>
+            <td><code>Get-Process</code></td>
+          </tr>
+          <tr>
+            <td><code>Stop-Process</code></td>
+            <td>Encerra um processo pelo nome ou PID</td>
+            <td><code>Stop-Process -Name notepad</code></td>
+          </tr>
+          <tr>
+            <td><code>Get-Service</code></td>
+            <td>Lista serviços do sistema</td>
+            <td><code>Get-Service</code></td>
+          </tr>
+          <tr>
+            <td><code>Start-Service</code></td>
+            <td>Inicia um serviço</td>
+            <td><code>Start-Service -Name wuauserv</code></td>
+          </tr>
+          <tr>
+            <td><code>Stop-Service</code></td>
+            <td>Para um serviço</td>
+            <td><code>Stop-Service -Name spooler</code></td>
+          </tr>
+          <tr>
+            <td><code>Get-EventLog</code></td>
+            <td>Exibe logs de eventos</td>
+            <td><code>Get-EventLog -LogName System -Newest 20</code></td>
+          </tr>
+          <tr>
+            <td><code>Set-ExecutionPolicy</code></td>
+            <td>Configura política de execução de scripts</td>
+            <td><code>Set-ExecutionPolicy RemoteSigned</code></td>
+          </tr>
+          <tr>
+            <td><code>Test-Connection</code></td>
+            <td>Testa conectividade com ping</td>
+            <td><code>Test-Connection google.com -Count 4</code></td>
+          </tr>
+          <tr>
+            <td><code>Get-ChildItem</code></td>
+            <td>Lista arquivos e pastas (equivale ao dir/ls)</td>
+            <td><code>Get-ChildItem -Path C:\Windows</code></td>
+          </tr>
+          <tr>
+            <td><code>Remove-Item</code></td>
+            <td>Remove arquivo ou pasta</td>
+            <td><code>Remove-Item -Path arquivo.txt -Force</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. Parâmetros Comuns e Flags -->
+    <section id="parametros-flags" class="tutorial-section">
+      <h2>3. Parâmetros Comuns e Flags Importantes</h2>
+      <table>
+        <thead>
+          <tr><th>Parâmetro</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-Name</code></td><td>Especifica nome do objeto (processo, serviço)</td><td><code>Get-Process -Name chrome</code></td></tr>
+          <tr><td><code>-Force</code></td><td>Força a ação mesmo com restrições</td><td><code>Remove-Item arquivo.txt -Force</code></td></tr>
+          <tr><td><code>-Recurse</code></td><td>Executa recursivamente em subpastas</td><td><code>Get-ChildItem C:\Temp -Recurse</code></td></tr>
+          <tr><td><code>-WhatIf</code></td><td>Simula o comando sem executar</td><td><code>Remove-Item arquivo.txt -WhatIf</code></td></tr>
+          <tr><td><code>-Verbose</code></td><td>Exibe detalhes durante a execução</td><td><code>Get-Service -Verbose</code></td></tr>
+          <tr><td><code>-Confirm</code></td><td>Solicita confirmação antes de executar</td><td><code>Remove-Item arquivo.txt -Confirm</code></td></tr>
+          <tr><td><code>-ErrorAction</code></td><td>Define ação em caso de erro (SilentlyContinue, Stop)</td><td><code>Get-Item arquivo.txt -ErrorAction SilentlyContinue</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Variáveis, Objetos e Pipeline -->
+    <section id="variaveis-objetos-pipeline" class="tutorial-section">
+      <h2>4. Variáveis, Objetos e Pipeline</h2>
+      <p>Variáveis armazenam dados e objetos são estruturas com propriedades e métodos.</p>
+      <pre><code>$minhaVariavel = "Olá Mundo"
+$numero = 42
+$lista = @(1, 2, 3, 4)
+
+# Obter processos e filtrar com pipeline
+$processos = Get-Process | Where-Object { $_.CPU -gt 5 } | Select-Object Id, ProcessName, CPU
+</code></pre>
+      <p><strong>Pipeline</strong> permite passar a saída de um cmdlet para outro, encadeando ações:</p>
+      <pre><code>Get-Service | Where-Object { $_.Status -eq "Running" } | Sort-Object DisplayName</code></pre>
+    </section>
+
+    <!-- 5. Controle de Fluxo -->
+    <section id="controle-fluxo" class="tutorial-section">
+      <h2>5. Controle de Fluxo</h2>
+      <pre><code># If / Else
+if ($numero -gt 10) {
+  Write-Output "Número maior que 10"
+} else {
+  Write-Output "Número 10 ou menor"
+}
+
+# For loop
+for ($i = 0; $i -lt 5; $i++) {
+  Write-Output "Contador: $i"
+}
+
+# Foreach loop
+foreach ($item in $lista) {
+  Write-Output "Item: $item"
+}
+
+# While loop
+$i = 0
+while ($i -lt 3) {
+  Write-Output "While contador: $i"
+  $i++
+}
+</code></pre>
+    </section>
+
+    <!-- 6. Scripts Práticos -->
+    <section id="scripts-praticos" class="tutorial-section">
+      <h2>6. Scripts Práticos para Suporte Técnico</h2>
+
+      <h3>6.1 Listar Processos e Exportar CSV</h3>
+      <pre><code>Get-Process | Select-Object Id, ProcessName, CPU | Export-Csv processos.csv -NoTypeInformation</code></pre>
+
+      <h3>6.2 Monitorar Serviços Parados e Iniciar</h3>
+      <pre><code>$servicosParados = Get-Service | Where-Object { $_.Status -eq 'Stopped' }
+foreach ($servico in $servicosParados) {
+  Start-Service $servico.Name
+  Write-Output "Serviço $($servico.Name) iniciado"
+}
+</code></pre>
+
+      <h3>6.3 Limpar Arquivos Temporários</h3>
+      <pre><code>Remove-Item "$env:TEMP\*" -Recurse -Force -ErrorAction SilentlyContinue
+Write-Output "Arquivos temporários removidos"</code></pre>
+
+      <h3>6.4 Obter Informações de Disco</h3>
+      <pre><code>Get-PSDrive -PSProvider FileSystem</code></pre>
+
+      <h3>6.5 Verificar Espaço em Disco</h3>
+      <pre><code>Get-WmiObject Win32_LogicalDisk | Select-Object DeviceID,FreeSpace,Size</code></pre>
+    </section>
+
+    <!-- 7. Ajuda e Documentação -->
+    <section id="ajuda-documentacao" class="tutorial-section">
+      <h2>7. Ajuda e Documentação</h2>
+      <p>Use o cmdlet <code>Get-Help</code> para obter informações detalhadas.</p>
+      <pre><code>Get-Help Get-Process -Full
+Get-Help Get-Service -Examples</code></pre>
+      <p>Para atualizar os arquivos de ajuda:</p>
+      <pre><code>Update-Help</code></pre>
+    </section>
+
+    <!-- 8. Boas Práticas -->
+    <section id="boas-praticas" class="tutorial-section">
+      <h2>8. Boas Práticas</h2>
+      <ul>
+        <li>Use comentários para documentar seu código (<code># Comentário</code>).</li>
+        <li>Teste comandos com <code>-WhatIf</code> antes de executá-los.</li>
+        <li>Use tratamento de erros com <code>Try/Catch</code>.</li>
+        <li>Mantenha scripts organizados e modulares.</li>
+        <li>Use variáveis e nomes claros para facilitar manutenção.</li>
+      </ul>
+    </section>
+
+    <!-- 9. Lista Expandida de Comandos Essenciais -->
+    <section id="lista-comandos" class="tutorial-section">
+      <h2>9. Lista Expandida de Comandos Essenciais</h2>
+      <table>
+        <thead>
+          <tr><th>Cmdlet</th><th>Descrição</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Get-Process</code></td><td>Lista processos em execução</td></tr>
+          <tr><td><code>Stop-Process</code></td><td>Encerra processo pelo nome ou PID</td></tr>
+          <tr><td><code>Get-Service</code></td><td>Lista serviços do sistema</td></tr>
+          <tr><td><code>Start-Service</code></td><td>Inicia um serviço</td></tr>
+          <tr><td><code>Stop-Service</code></td><td>Para um serviço</td></tr>
+          <tr><td><code>Restart-Service</code></td><td>Reinicia um serviço</td></tr>
+          <tr><td><code>Set-Service</code></td><td>Configura propriedades de serviço</td></tr>
+          <tr><td><code>Get-EventLog</code></td><td>Visualiza logs de eventos</td></tr>
+          <tr><td><code>Clear-EventLog</code></td><td>Limpa logs de eventos</td></tr>
+          <tr><td><code>Test-Connection</code></td><td>Ping para teste de conectividade</td></tr>
+          <tr><td><code>Get-ChildItem</code></td><td>Lista arquivos e pastas</td></tr>
+          <tr><td><code>Remove-Item</code></td><td>Remove arquivos ou pastas</td></tr>
+          <tr><td><code>Copy-Item</code></td><td>Copia arquivos ou pastas</td></tr>
+          <tr><td><code>Move-Item</code></td><td>Move arquivos ou pastas</td></tr>
+          <tr><td><code>New-Item</code></td><td>Cria arquivo ou pasta</td></tr>
+          <tr><td><code>Get-Content</code></td><td>Lê conteúdo de arquivos</td></tr>
+          <tr><td><code>Set-Content</code></td><td>Escreve conteúdo em arquivos</td></tr>
+          <tr><td><code>Invoke-Command</code></td><td>Executa comandos remotamente</td></tr>
+          <tr><td><code>Get-ExecutionPolicy</code></td><td>Mostra política de execução de scripts</td></tr>
+          <tr><td><code>Set-ExecutionPolicy</code></td><td>Define política de execução</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <a href="index.html" class="btn-secondary" aria-label="Voltar para Home">← Voltar para Home</a>
+  </main>
+
+  <footer>
+    <p>© 2025 Suporte Técnico | Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

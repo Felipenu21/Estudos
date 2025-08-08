@@ -1,0 +1,99 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SuporteTutorial - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav role="navigation" aria-label="Menu principal">
+    <div class="logo" tabindex="0">SuporteTutorial</div>
+    <ul>
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="powershell.html">PowerShell</a></li>
+      <li><a href="cmd.html">CMD</a></li>
+      <li><a href="executar.html">Executar</a></li>
+      <li><a href="redes.html">Redes</a></li>
+      <li><a href="sintaxes.html">Sintaxes & Flags</a></li>
+      <li><a href="linux.html">Linux</a></li>
+      <li><a href="nmap.html">Nmap</a></li>
+    </ul>
+  </nav>
+
+  <main class="content" role="main" tabindex="-1">
+    <header class="hero" role="banner">
+      <h1>Domine o Suporte Técnico e Redes Profissionalmente</h1>
+      <p class="subtitle">
+        Tutoriais completos, exemplos práticos, scripts e dicas para você acelerar sua carreira e se destacar na área de TI.
+      </p>
+      <a href="#tutoriais" class="btn-primary" aria-label="Ver tutoriais">Ver Tutoriais</a>
+    </header>
+
+    <section id="tutoriais">
+      <h2 class="section-title">Tutoriais Principais</h2>
+      <div class="cards-grid">
+        <article class="card" tabindex="0" role="link" aria-label="Tutorial PowerShell">
+          <h3>PowerShell</h3>
+          <p>Comandos, scripts, automações e boas práticas para administração avançada do Windows e suporte técnico.</p>
+          <a href="powershell.html" class="btn-secondary" aria-label="Abrir tutorial PowerShell">Abrir tutorial</a>
+        </article>
+
+        <article class="card" tabindex="0" role="link" aria-label="Tutorial CMD">
+          <h3>CMD</h3>
+          <p>Domine o prompt de comando com comandos essenciais e avançados para resolver problemas do dia a dia.</p>
+          <a href="cmd.html" class="btn-secondary" aria-label="Abrir tutorial CMD">Abrir tutorial</a>
+        </article>
+
+        <article class="card" tabindex="0" role="link" aria-label="Tutorial Executar">
+          <h3>Executar</h3>
+          <p>Aprenda atalhos e comandos para acessar rapidamente ferramentas e configurações do Windows.</p>
+          <a href="executar.html" class="btn-secondary" aria-label="Abrir tutorial Executar">Abrir tutorial</a>
+        </article>
+
+        <article class="card" tabindex="0" role="link" aria-label="Tutorial Redes">
+          <h3>Redes</h3>
+          <p>Fundamentos de redes, protocolos, portas, flags e análise para diagnóstico eficiente e segurança.</p>
+          <a href="redes.html" class="btn-secondary" aria-label="Abrir tutorial Redes">Abrir tutorial</a>
+        </article>
+
+        <article class="card" tabindex="0" role="link" aria-label="Tutorial Sintaxes e Flags">
+          <h3>Sintaxes & Flags</h3>
+          <p>Entenda sintaxes e flags de comandos para usar ferramentas com máxima eficiência e controle.</p>
+          <a href="sintaxes.html" class="btn-secondary" aria-label="Abrir tutorial Sintaxes e Flags">Abrir tutorial</a>
+        </article>
+
+        <article class="card" tabindex="0" role="link" aria-label="Tutorial Linux">
+          <h3>Linux</h3>
+          <p>Comandos Linux essenciais e avançados, varreduras, segurança e ferramentas para suporte e pentest.</p>
+          <a href="linux.html" class="btn-secondary" aria-label="Abrir tutorial Linux">Abrir tutorial</a>
+        </article>
+
+        <article class="card" tabindex="0" role="link" aria-label="Tutorial Nmap">
+          <h3>Nmap</h3>
+          <p>Aprenda a usar o Nmap com scans, flags, scripts e técnicas para análise avançada de redes e segurança.</p>
+          <a href="nmap.html" class="btn-secondary" aria-label="Abrir tutorial Nmap">Abrir tutorial</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2025 SuporteTutorial. Todos os direitos reservados.</p>
+    <p>Desenvolvido com ❤ por Felipe Nunes</p>
+  </footer>
+
+  <script>
+    // Script para destacar item ativo no menu
+    const path = window.location.pathname.split("/").pop();
+    const links = document.querySelectorAll("nav ul li a");
+    links.forEach(link => {
+      if (link.getAttribute("href") === path) {
+        link.classList.add("active");
+      }
+    });
+  </script>
+</body>
+</html>

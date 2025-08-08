@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linux & Kali Linux - Tutoriais Completos para Suporte Técnico</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Open Sans", sans-serif;
+      background-color: #f9fafb;
+      color: #1e293b;
+      max-width: 960px;
+      margin: auto;
+      padding: 20px 15px;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Montserrat", sans-serif;
+      color: #2563eb;
+      margin-bottom: 0.8rem;
+      user-select: none;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    h2 {
+      font-size: 2rem;
+      border-bottom: 3px solid #60a5fa;
+      padding-bottom: 0.4rem;
+      margin-top: 2.5rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin-top: 1.8rem;
+    }
+    h4 {
+      font-size: 1.2rem;
+      margin-top: 1.2rem;
+      color: #1e40af;
+    }
+    p.intro {
+      font-size: 1.15rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      user-select: text;
+      text-align: center;
+    }
+    ul {
+      margin-left: 1.4rem;
+      margin-bottom: 1.5rem;
+      user-select: text;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #3b82f6;
+      color: white;
+      user-select: none;
+    }
+    pre {
+      background-color: #e0e7ff;
+      border-radius: 8px;
+      padding: 1.2rem;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 1rem;
+      overflow-x: auto;
+      margin-bottom: 2rem;
+      user-select: text;
+      box-shadow: 0 3px 12px rgba(59, 130, 246, 0.25);
+    }
+    a.btn-secondary {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 0.75rem 1.5rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+      user-select: none;
+      text-align: center;
+    }
+    a.btn-secondary:hover,
+    a.btn-secondary:focus {
+      background-color: #1e40af;
+      outline: none;
+    }
+    nav {
+      background-color: #1e293b;
+      padding: 12px 20px;
+      margin-bottom: 2.5rem;
+      border-radius: 8px;
+      user-select: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav ul li a {
+      color: #f3f4f6;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+      user-select: none;
+      font-size: 0.95rem;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus,
+    nav ul li a.active {
+      background-color: #3b82f6;
+      outline: none;
+    }
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      user-select: none;
+      padding-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 15px 10px;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav role="navigation" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="powershell.html">PowerShell</a></li>
+      <li><a href="cmd.html">CMD</a></li>
+      <li><a href="executar.html">Executar</a></li>
+      <li><a href="redes.html">Redes</a></li>
+      <li><a href="sintaxes.html">Sintaxes & Flags</a></li>
+      <li><a href="linux.html" class="active" aria-current="page">Linux & Kali Linux</a></li>
+      <li><a href="nmap.html">Nmap</a></li>
+    </ul>
+  </nav>
+
+  <main role="main" tabindex="-1">
+    <h1>Linux & Kali Linux - Tutoriais Completos para Suporte Técnico</h1>
+
+    <p class="intro">
+      Guia completo sobre comandos Linux, sintaxes, flags, varreduras, portas importantes, ferramentas Kali Linux e exemplos práticos para você dominar o terminal e a segurança em redes.
+    </p>
+
+    <!-- 1. Fundamentos Linux -->
+    <section id="fundamentos-linux" class="tutorial-section">
+      <h2>1. Fundamentos Linux: Comandos do Básico ao Avançado</h2>
+      <p>Conheça os comandos Linux essenciais organizados do básico ao avançado, com exemplos e explicações detalhadas:</p>
+
+      <h3>1.1 Comandos Básicos</h3>
+      <table>
+        <thead>
+          <tr><th>Comando</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>pwd</td><td>Exibe o diretório atual</td><td><code>pwd</code></td></tr>
+          <tr><td>ls</td><td>Lista arquivos e pastas</td><td><code>ls -lah /home/user</code></td></tr>
+          <tr><td>cd</td><td>Muda o diretório atual</td><td><code>cd /var/log</code></td></tr>
+          <tr><td>mkdir</td><td>Criar diretório</td><td><code>mkdir nova_pasta</code></td></tr>
+          <tr><td>rm</td><td>Remove arquivos ou diretórios</td><td><code>rm arquivo.txt <br>rm -rf pasta</code></td></tr>
+          <tr><td>cp</td><td>Copia arquivos ou diretórios</td><td><code>cp arquivo.txt /tmp</code></td></tr>
+          <tr><td>mv</td><td>Move ou renomeia arquivos/pastas</td><td><code>mv arquivo.txt pasta/</code></td></tr>
+          <tr><td>cat</td><td>Exibe conteúdo de arquivos</td><td><code>cat arquivo.txt</code></td></tr>
+          <tr><td>echo</td><td>Mostra texto na tela</td><td><code>echo "Olá Mundo"</code></td></tr>
+          <tr><td>touch</td><td>Criar arquivo vazio ou atualiza timestamp</td><td><code>touch novo_arquivo.txt</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.2 Comandos Intermediários</h3>
+      <table>
+        <thead>
+          <tr><th>Comando</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>grep</td><td>Busca por texto em arquivos</td><td><code>grep "erro" /var/log/syslog</code></td></tr>
+          <tr><td>find</td><td>Procura arquivos e pastas</td><td><code>find /home -name "*.txt"</code></td></tr>
+          <tr><td>chmod</td><td>Altera permissões</td><td><code>chmod 755 script.sh</code></td></tr>
+          <tr><td>chown</td><td>Altera proprietário</td><td><code>chown user:group arquivo.txt</code></td></tr>
+          <tr><td>tar</td><td>Compacta e descompacta arquivos</td><td><code>tar -czvf backup.tar.gz /home/user</code></td></tr>
+          <tr><td>df</td><td>Mostra uso de disco</td><td><code>df -h</code></td></tr>
+          <tr><td>du</td><td>Mostra uso de espaço por pasta</td><td><code>du -sh /var/log</code></td></tr>
+          <tr><td>ps</td><td>Lista processos em execução</td><td><code>ps aux | grep apache</code></td></tr>
+          <tr><td>kill</td><td>Envia sinal para processo (normalmente para finalizar)</td><td><code>kill -9 1234</code></td></tr>
+          <tr><td>ssh</td><td>Acesso remoto seguro</td><td><code>ssh usuario@192.168.1.10</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.3 Comandos Avançados</h3>
+      <table>
+        <thead>
+          <tr><th>Comando</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>awk</td><td>Processa e extrai dados de texto</td><td><code>awk '{print $1}' arquivo.txt</code></td></tr>
+          <tr><td>sed</td><td>Editor de texto para substituições</td><td><code>sed 's/antigo/novo/g' arquivo.txt</code></td></tr>
+          <tr><td>tcpdump</td><td>Captura pacotes de rede</td><td><code>sudo tcpdump -i eth0</code></td></tr>
+          <tr><td>strace</td><td>Rastreia chamadas de sistema de um processo</td><td><code>strace -p 1234</code></td></tr>
+          <tr><td>lsof</td><td>Lista arquivos abertos por processos</td><td><code>lsof -i :80</code></td></tr>
+          <tr><td>iptables</td><td>Configura firewall Linux</td><td><code>sudo iptables -L -v</code></td></tr>
+          <tr><td>curl</td><td>Transferência de dados via URL</td><td><code>curl https://google.com</code></td></tr>
+          <tr><td>wget</td><td>Baixa arquivos da web</td><td><code>wget http://exemplo.com/arquivo.zip</code></td></tr>
+          <tr><td>systemctl</td><td>Gerencia serviços e daemons</td><td><code>sudo systemctl status apache2</code></td></tr>
+          <tr><td>journalctl</td><td>Visualiza logs do systemd</td><td><code>journalctl -u ssh</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.4 Exemplos Práticos de Comandos Combinados</h3>
+      <pre><code># Buscar processos do apache e matar:
+ps aux | grep apache
+sudo kill -9 <PID>
+
+# Buscar arquivos .log modificados nas últimas 24h
+find /var/log -type f -name "*.log" -mtime -1
+
+# Fazer backup da pasta home, compactando em tar.gz
+tar -czvf backup_home_$(date +%F).tar.gz /home/usuario
+
+# Monitorar uso do disco em tempo real
+watch -n 5 df -h
+
+# Capturar pacotes da interface eth0 e salvar em arquivo
+sudo tcpdump -i eth0 -w captura.pcap
+
+# Mostrar o uso de memória dos processos ordenado (top 10)
+ps aux --sort=-%mem | head -n 10
+      </code></pre>
+    </section>
+
+    <!-- 2. Varreduras e testes em Linux -->
+    <section id="varreduras-linux" class="tutorial-section">
+      <h2>2. Varreduras e Testes em Linux (Segurança / Pentest)</h2>
+      <p>Essenciais para identificar hosts ativos, portas abertas e vulnerabilidades.</p>
+
+      <h3>2.1 Varredura Ping (ICMP)</h3>
+      <pre><code>ping -c 4 192.168.1.1</code></pre>
+      <p>Envie 4 pacotes para verificar se o host responde.</p>
+
+      <h3>2.2 Varredura TCP SYN (Stealth) com Nmap</h3>
+      <pre><code>sudo nmap -sS -p 1-1024 192.168.1.1</code></pre>
+      <p>Escaneia portas TCP de 1 a 1024 usando varredura stealth.</p>
+
+      <h3>2.3 Varredura UDP</h3>
+      <pre><code>sudo nmap -sU -p 53,67,123 192.168.1.1</code></pre>
+      <p>Escaneia as portas UDP comuns para DNS, DHCP e NTP.</p>
+
+      <h3>2.4 Varredura Completa com Detecção de SO e Serviços</h3>
+      <pre><code>sudo nmap -A 192.168.1.1</code></pre>
+      <p>Varredura agressiva para identificar sistema operacional, serviços e versões.</p>
+
+      <h3>2.5 Teste de Conectividade TCP com Netcat</h3>
+      <pre><code>nc -vz 192.168.1.1 80</code></pre>
+      <p>Verifica se a porta 80 está aberta no host.</p>
+    </section>
+
+    <!-- 3. Portas comuns no Linux -->
+    <section id="portas-linux" class="tutorial-section">
+      <h2>3. Portas Comuns no Linux e Protocolos</h2>
+      <p>Portas de rede padrão usadas em serviços Linux.</p>
+      <table>
+        <thead>
+          <tr><th>Porta</th><th>Protocolo</th><th>Serviço / Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>22</td><td>TCP</td><td>SSH - Acesso remoto seguro</td></tr>
+          <tr><td>80</td><td>TCP</td><td>HTTP - Servidor web</td></tr>
+          <tr><td>443</td><td>TCP</td><td>HTTPS - Web segura</td></tr>
+          <tr><td>53</td><td>UDP/TCP</td><td>DNS - Resolução de nomes</td></tr>
+          <tr><td>21</td><td>TCP</td><td>FTP - Transferência de arquivos</td></tr>
+          <tr><td>3306</td><td>TCP</td><td>MySQL - Banco de dados</td></tr>
+          <tr><td>5432</td><td>TCP</td><td>PostgreSQL - Banco de dados</td></tr>
+          <tr><td>631</td><td>TCP/UDP</td><td>CUPS - Impressão</td></tr>
+          <tr><td>25</td><td>TCP</td><td>SMTP - Envio de emails</td></tr>
+          <tr><td>110</td><td>TCP</td><td>POP3 - Recebimento de emails</td></tr>
+          <tr><td>143</td><td>TCP</td><td>IMAP - Recebimento de emails</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Ferramentas Kali Linux -->
+    <section id="ferramentas-kali" class="tutorial-section">
+      <h2>4. Ferramentas Kali Linux Essenciais para Pentest</h2>
+      <p>Kali Linux é uma distro focada em segurança, contendo várias ferramentas pré-instaladas.</p>
+
+      <h3>Nmap</h3>
+      <p>Scanner de rede poderoso para mapeamento de hosts, portas e serviços.</p>
+      <pre><code>sudo nmap -sS -p 1-65535 -T4 -A -v 192.168.1.1</code></pre>
+
+      <h3>Metasploit Framework</h3>
+      <p>Plataforma para desenvolvimento e execução de exploits.</p>
+      <pre><code>msfconsole</code></pre>
+
+      <h3>Wireshark</h3>
+      <p>Analisador de tráfego de rede com interface gráfica.</p>
+      <pre><code>wireshark</code></pre>
+
+      <h3>Aircrack-ng</h3>
+      <p>Ferramenta para auditoria de redes Wi-Fi.</p>
+      <pre><code>airmon-ng start wlan0
+airodump-ng wlan0mon
+aircrack-ng capture.cap</code></pre>
+
+      <h3>John the Ripper</h3>
+      <p>Ferramenta para quebra de senhas.</p>
+      <pre><code>john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt</code></pre>
+
+      <h3>Hydra</h3>
+      <p>Ferramenta para ataques de força bruta em protocolos.</p>
+      <pre><code>hydra -l admin -P /usr/share/wordlists/rockyou.txt ftp://192.168.1.1</code></pre>
+    </section>
+
+    <!-- 5. Dicas e boas práticas -->
+    <section id="dicas-linux" class="tutorial-section">
+      <h2>5. Dicas e Boas Práticas para Uso do Linux</h2>
+      <ul>
+        <li>Sempre atualize seu sistema: <code>sudo apt update && sudo apt upgrade</code></li>
+        <li>Utilize permissões adequadas para proteger arquivos e diretórios</li>
+        <li>Evite usar o root para tarefas diárias; prefira o uso do <code>sudo</code></li>
+        <li>Use alias para comandos frequentes no arquivo <code>~/.bashrc</code></li>
+        <li>Monitore logs regularmente em <code>/var/log</code></li>
+        <li>Pratique sempre com ambientes de laboratório para evitar danos em produção</li>
+      </ul>
+    </section>
+
+    <a href="index.html" class="btn-secondary" aria-label="Voltar para Home">← Voltar para Home</a>
+  </main>
+
+  <footer>
+    <p>© 2025 Suporte Técnico | Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

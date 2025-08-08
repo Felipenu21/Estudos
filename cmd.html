@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CMD - Guia Completo para Suporte Técnico</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      line-height: 1.6;
+      background-color: #f9fafb;
+      color: #1e293b;
+      padding: 20px;
+      max-width: 960px;
+      margin: auto;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Montserrat", sans-serif;
+      margin-bottom: 0.8rem;
+      color: #2563eb;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      border-bottom: 3px solid #60a5fa;
+      padding-bottom: 0.3rem;
+      margin-top: 2rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+    }
+
+    p.intro {
+      font-size: 1.15rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+
+    ul {
+      margin-left: 1.3rem;
+      margin-bottom: 1.2rem;
+      user-select: text;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    pre {
+      background-color: #e0e7ff;
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      user-select: text;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+
+    th,
+    td {
+      padding: 0.7rem 1rem;
+      border: 1px solid #ddd;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #3b82f6;
+      color: white;
+      user-select: none;
+    }
+
+    a.btn-secondary {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    a.btn-secondary:hover,
+    a.btn-secondary:focus {
+      background-color: #1e40af;
+      outline: none;
+    }
+
+    /* Navegação simples */
+    nav {
+      background-color: #1e293b;
+      padding: 10px 20px;
+      margin-bottom: 2rem;
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav ul li a {
+      color: #f3f4f6;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus,
+    nav ul li a.active {
+      background-color: #3b82f6;
+      outline: none;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      user-select: none;
+    }
+
+    /* Responsivo */
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav role="navigation" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="powershell.html">PowerShell</a></li>
+      <li><a href="cmd.html" class="active" aria-current="page">CMD</a></li>
+      <li><a href="executar.html">Executar</a></li>
+      <li><a href="redes.html">Redes</a></li>
+      <li><a href="sintaxes.html">Sintaxes & Flags</a></li>
+      <li><a href="linux.html">Linux</a></li>
+      <li><a href="nmap.html">Nmap</a></li>
+    </ul>
+  </nav>
+
+  <main role="main" tabindex="-1">
+    <h1>CMD - Guia Completo para Suporte Técnico</h1>
+
+    <p class="intro">
+      O Prompt de Comando (CMD) é uma interface de linha de comando clássica do Windows para execução de comandos, scripts e automação. Este guia apresenta os comandos essenciais, suas funções, sintaxes e exemplos para uso em suporte técnico.
+    </p>
+
+    <!-- 1. Conceitos Básicos e Sintaxe -->
+    <section id="conceitos-basicos" class="tutorial-section">
+      <h2>1. Conceitos Básicos e Sintaxe</h2>
+      <p>Os comandos no CMD seguem a estrutura:</p>
+      <pre><code>comando [opções] [argumentos]</code></pre>
+      <p>Exemplo:</p>
+      <pre><code>ipconfig /all</code></pre>
+
+      <p><strong>Componentes:</strong></p>
+      <ul>
+        <li><code>comando</code>: nome do programa ou utilitário, ex: dir, ping, ipconfig.</li>
+        <li><code>opções</code>: modificadores do comando, geralmente iniciados por <code>/</code> ou <code>-</code>.</li>
+        <li><code>argumentos</code>: parâmetros que o comando usa, como nomes de arquivos ou endereços.</li>
+      </ul>
+
+      <p><strong>Flags</strong> (ou switches) são opções booleanas que ativam funcionalidades, ex: <code>/s</code>, <code>/p</code>.</p>
+    </section>
+
+    <!-- 2. Comandos Essenciais -->
+    <section id="comandos-essenciais" class="tutorial-section">
+      <h2>2. Comandos Essenciais do CMD</h2>
+      <table>
+        <thead>
+          <tr><th>Comando</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>dir</code></td><td>Lista arquivos e pastas no diretório atual</td><td><code>dir /w</code></td></tr>
+          <tr><td><code>cd</code></td><td>Muda o diretório atual</td><td><code>cd C:\Windows</code></td></tr>
+          <tr><td><code>ipconfig</code></td><td>Exibe configurações IP</td><td><code>ipconfig /all</code></td></tr>
+          <tr><td><code>ping</code></td><td>Testa conectividade com outro host</td><td><code>ping google.com -n 4</code></td></tr>
+          <tr><td><code>netstat</code></td><td>Mostra conexões de rede ativas</td><td><code>netstat -an</code></td></tr>
+          <tr><td><code>tasklist</code></td><td>Lista processos em execução</td><td><code>tasklist</code></td></tr>
+          <tr><td><code>taskkill</code></td><td>Encerra processo pelo PID ou nome</td><td><code>taskkill /IM notepad.exe /F</code></td></tr>
+          <tr><td><code>systeminfo</code></td><td>Exibe informações detalhadas do sistema</td><td><code>systeminfo</code></td></tr>
+          <tr><td><code>sfc</code></td><td>Verifica e repara arquivos de sistema</td><td><code>sfc /scannow</code></td></tr>
+          <tr><td><code>chkdsk</code></td><td>Verifica integridade do disco</td><td><code>chkdsk C: /f</code></td></tr>
+          <tr><td><code>shutdown</code></td><td>Desliga ou reinicia o computador</td><td><code>shutdown /r /t 0</code></td></tr>
+          <tr><td><code>mkdir</code></td><td>Cria um diretório</td><td><code>mkdir nova_pasta</code></td></tr>
+          <tr><td><code>rmdir</code></td><td>Remove um diretório vazio</td><td><code>rmdir pasta</code></td></tr>
+          <tr><td><code>copy</code></td><td>Copia arquivos</td><td><code>copy arquivo.txt D:\backup\</code></td></tr>
+          <tr><td><code>move</code></td><td>Move arquivos ou pastas</td><td><code>move arquivo.txt D:\backup\</code></td></tr>
+          <tr><td><code>del</code></td><td>Apaga arquivos</td><td><code>del arquivo.txt /f</code></td></tr>
+          <tr><td><code>cls</code></td><td>Limpa a tela</td><td><code>cls</code></td></tr>
+          <tr><td><code>help</code></td><td>Exibe ajuda dos comandos</td><td><code>help dir</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. Flags e Sintaxes Comuns -->
+    <section id="flags-sintaxes" class="tutorial-section">
+      <h2>3. Flags e Sintaxes Comuns</h2>
+      <p>Flags são opções usadas para modificar o comportamento do comando. Exemplo com o <code>dir</code>:</p>
+      <ul>
+        <li><code>/s</code> — lista arquivos em subdiretórios</li>
+        <li><code>/p</code> — pausa a cada tela cheia de resultados</li>
+        <li><code>/w</code> — exibe em formato wide (mais colunas)</li>
+      </ul>
+
+      <p>Exemplo:</p>
+      <pre><code>dir C:\Windows /s /p</code></pre>
+
+      <p>Outro exemplo, no comando <code>ping</code>:</p>
+      <ul>
+        <li><code>-n</code> — número de pacotes enviados</li>
+        <li><code>-t</code> — ping contínuo até interrupção</li>
+      </ul>
+
+      <pre><code>ping 8.8.8.8 -n 5</code></pre>
+    </section>
+
+    <!-- 4. Scripts Batch básicos -->
+    <section id="scripts-batch" class="tutorial-section">
+      <h2>4. Scripts Batch Básicos</h2>
+      <p>Um arquivo batch (.bat) permite automatizar comandos CMD.</p>
+
+      <h3>Exemplo 1: Script para listar arquivos e salvar em texto</h3>
+      <pre><code>@echo off
+dir C:\Windows /s > lista_arquivos.txt
+echo Lista criada com sucesso!
+pause
+</code></pre>
+
+      <h3>Exemplo 2: Script para limpar temporários</h3>
+      <pre><code>@echo off
+echo Limpando arquivos temporários...
+del /s /q "%temp%\*"
+echo Limpeza concluída.
+pause
+</code></pre>
+
+      <h3>Exemplo 3: Script para verificar IP e pingar Google</h3>
+      <pre><code>@echo off
+ipconfig
+ping google.com -n 4
+pause
+</code></pre>
+    </section>
+
+    <!-- 5. Dicas e Boas Práticas -->
+    <section id="dicas-boas-praticas" class="tutorial-section">
+      <h2>5. Dicas e Boas Práticas</h2>
+      <ul>
+        <li>Use o comando <code>help</code> para consultar sintaxe e opções de comandos.</li>
+        <li>Teste comandos antes de rodar scripts automáticos.</li>
+        <li>Use comentários em scripts batch com <code>rem</code> ou <code>::</code>.</li>
+        <li>Evite apagar arquivos importantes, use flags de confirmação.</li>
+        <li>Use <code>pause</code> em scripts para visualizar resultados antes de fechar.</li>
+      </ul>
+    </section>
+
+    <a href="index.html" class="btn-secondary" aria-label="Voltar para Home">← Voltar para Home</a>
+  </main>
+
+  <footer>
+    <p>© 2025 Suporte Técnico | Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

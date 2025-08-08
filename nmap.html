@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nmap - Guia Completo de Varreduras e Comandos</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Open Sans", sans-serif;
+      background-color: #f9fafb;
+      color: #1e293b;
+      max-width: 960px;
+      margin: auto;
+      padding: 20px 15px;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Montserrat", sans-serif;
+      color: #2563eb;
+      margin-bottom: 0.8rem;
+      user-select: none;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    h2 {
+      font-size: 2rem;
+      border-bottom: 3px solid #60a5fa;
+      padding-bottom: 0.4rem;
+      margin-top: 2.5rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin-top: 1.8rem;
+    }
+    h4 {
+      font-size: 1.2rem;
+      margin-top: 1.2rem;
+      color: #1e40af;
+    }
+    p.intro {
+      font-size: 1.15rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      user-select: text;
+      text-align: center;
+    }
+    ul {
+      margin-left: 1.4rem;
+      margin-bottom: 1.5rem;
+      user-select: text;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #3b82f6;
+      color: white;
+      user-select: none;
+    }
+    pre {
+      background-color: #e0e7ff;
+      border-radius: 8px;
+      padding: 1.2rem;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 1rem;
+      overflow-x: auto;
+      margin-bottom: 2rem;
+      user-select: text;
+      box-shadow: 0 3px 12px rgba(59, 130, 246, 0.25);
+    }
+    a.btn-secondary {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 0.75rem 1.5rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+      user-select: none;
+      text-align: center;
+    }
+    a.btn-secondary:hover,
+    a.btn-secondary:focus {
+      background-color: #1e40af;
+      outline: none;
+    }
+    nav {
+      background-color: #1e293b;
+      padding: 12px 20px;
+      margin-bottom: 2.5rem;
+      border-radius: 8px;
+      user-select: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav ul li a {
+      color: #f3f4f6;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+      user-select: none;
+      font-size: 0.95rem;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus,
+    nav ul li a.active {
+      background-color: #3b82f6;
+      outline: none;
+    }
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      user-select: none;
+      padding-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 15px 10px;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav role="navigation" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="powershell.html">PowerShell</a></li>
+      <li><a href="cmd.html">CMD</a></li>
+      <li><a href="executar.html">Executar</a></li>
+      <li><a href="redes.html">Redes</a></li>
+      <li><a href="sintaxes.html">Sintaxes & Flags</a></li>
+      <li><a href="linux.html">Linux & Kali Linux</a></li>
+      <li><a href="nmap.html" class="active" aria-current="page">Nmap</a></li>
+    </ul>
+  </nav>
+
+  <main role="main" tabindex="-1">
+    <h1>Nmap - Guia Completo de Varreduras e Comandos</h1>
+    <p class="intro">
+      Tudo que você precisa saber para usar o Nmap do básico ao avançado: varreduras, flags, exemplos e dicas para mapear redes e testar segurança.
+    </p>
+
+    <!-- 1. Introdução -->
+    <section id="introducao-nmap" class="tutorial-section">
+      <h2>1. Introdução ao Nmap</h2>
+      <p>
+        Nmap (Network Mapper) é uma ferramenta open source para escaneamento de redes e auditoria de segurança. Permite descobrir hosts ativos, portas abertas, serviços rodando e identificar sistemas operacionais.
+      </p>
+      <p>Ele é amplamente usado por administradores de rede e profissionais de segurança para avaliação de vulnerabilidades.</p>
+    </section>
+
+    <!-- 2. Comandos Básicos -->
+    <section id="comandos-basicos" class="tutorial-section">
+      <h2>2. Comandos Básicos do Nmap</h2>
+      <table>
+        <thead>
+          <tr><th>Comando</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>nmap 192.168.1.1</code></td>
+            <td>Varredura padrão nas 1000 portas TCP mais comuns do host</td>
+            <td><code>nmap 192.168.1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>nmap -v 192.168.1.0/24</code></td>
+            <td>Varredura com modo verbose na rede 192.168.1.0/24</td>
+            <td><code>nmap -v 192.168.1.0/24</code></td>
+          </tr>
+          <tr>
+            <td><code>nmap -p 22,80,443 192.168.1.1</code></td>
+            <td>Escanear portas específicas TCP 22, 80 e 443</td>
+            <td><code>nmap -p 22,80,443 192.168.1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>nmap -p- 192.168.1.1</code></td>
+            <td>Escanear todas as 65535 portas TCP</td>
+            <td><code>nmap -p- 192.168.1.1</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. Varreduras TCP -->
+    <section id="varreduras-tcp" class="tutorial-section">
+      <h2>3. Varreduras TCP</h2>
+      <p>Principais tipos de varredura TCP e seus usos:</p>
+      <table>
+        <thead>
+          <tr><th>Flag</th><th>Nome</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>-sS</code></td>
+            <td>TCP SYN Scan (Stealth)</td>
+            <td>Envia pacote SYN, não completa o handshake TCP, furtiva para evitar detecção</td>
+            <td><code>sudo nmap -sS 192.168.1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>-sT</code></td>
+            <td>TCP Connect Scan</td>
+            <td>Conexão TCP completa, usado quando não tem privilégios para SYN scan</td>
+            <td><code>nmap -sT 192.168.1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>-sF</code></td>
+            <td>FIN Scan</td>
+            <td>Envia pacote FIN para sondar portas fechadas (discreta)</td>
+            <td><code>sudo nmap -sF 192.168.1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>-sX</code></td>
+            <td>XMAS Scan</td>
+            <td>Envia pacotes com flags FIN, PSH e URG acesas para detectar portas</td>
+            <td><code>sudo nmap -sX 192.168.1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>-sN</code></td>
+            <td>Null Scan</td>
+            <td>Sem flags TCP, tenta burlar alguns firewalls</td>
+            <td><code>sudo nmap -sN 192.168.1.1</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Varreduras UDP -->
+    <section id="varreduras-udp" class="tutorial-section">
+      <h2>4. Varreduras UDP</h2>
+      <p>Varredura UDP para detectar serviços que escutam em portas UDP:</p>
+      <pre><code>sudo nmap -sU -p 53,67,123 192.168.1.1</code></pre>
+      <p>Escaneia as portas UDP 53 (DNS), 67 (DHCP) e 123 (NTP).</p>
+    </section>
+
+    <!-- 5. Varreduras Agressivas -->
+    <section id="varreduras-agressivas" class="tutorial-section">
+      <h2>5. Varreduras Agressivas</h2>
+      <p>Inclui detecção de sistema operacional, versão dos serviços, script scanning e traceroute.</p>
+      <pre><code>sudo nmap -A 192.168.1.1</code></pre>
+      <ul>
+        <li><code>-A</code>: ativa várias opções avançadas de detecção</li>
+        <li><code>--script vuln</code>: usa scripts para detectar vulnerabilidades</li>
+        <li><code>--traceroute</code>: mostra caminho até o host</li>
+      </ul>
+      <pre><code>sudo nmap -sS -sV --script=vuln --traceroute 192.168.1.1</code></pre>
+    </section>
+
+    <!-- 6. Scan de portas específicas e range -->
+    <section id="scan-portas" class="tutorial-section">
+      <h2>6. Scan de Portas Específicas e Intervalos</h2>
+      <table>
+        <thead>
+          <tr><th>Comando</th><th>Descrição</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>-p 22,80,443</code></td>
+            <td>Escanear portas específicas</td>
+            <td><code>nmap -p 22,80,443 192.168.1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>-p 1-1024</code></td>
+            <td>Escanear intervalo de portas</td>
+            <td><code>nmap -p 1-1024 192.168.1.1</code></td>
+          </tr>
+          <tr>
+            <td><code>-p-</code></td>
+            <td>Escanear todas as portas (1-65535)</td>
+            <td><code>nmap -p- 192.168.1.1</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. Scan de Hosts e Redes -->
+    <section id="scan-hosts" class="tutorial-section">
+      <h2>7. Scan de Hosts e Redes</h2>
+      <ul>
+        <li><code>nmap 192.168.1.1</code> - escaneia um host</li>
+        <li><code>nmap 192.168.1.0/24</code> - escaneia toda a rede /24</li>
+        <li><code>nmap -sn 192.168.1.0/24</code> - ping scan para descobrir hosts ativos sem escanear portas</li>
+        <li><code>nmap -Pn 192.168.1.1</code> - desativa o ping, força escaneamento mesmo se host não responder</li>
+      </ul>
+    </section>
+
+    <!-- 8. Velocidade e Timing -->
+    <section id="timing" class="tutorial-section">
+      <h2>8. Velocidade e Timing</h2>
+      <p>Controle da velocidade do scan para ajustar furtividade ou rapidez:</p>
+      <table>
+        <thead>
+          <tr><th>Flag</th><th>Nome</th><th>Descrição</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-T0</code></td><td>Paranoico</td><td>Muito lento, evita detecção</td></tr>
+          <tr><td><code>-T1</code></td><td>Discreto</td><td>Lento e furtivo</td></tr>
+          <tr><td><code>-T2</code></td><td>Cuidadoso</td><td>Lento, mas mais rápido que -T1</td></tr>
+          <tr><td><code>-T3</code></td><td>Normal (padrão)</td><td>Balanceado entre velocidade e furtividade</td></tr>
+          <tr><td><code>-T4</code></td><td>Agressivo</td><td>Rápido, mas pode ser detectado</td></tr>
+          <tr><td><code>-T5</code></td><td>Insano</td><td>Muito rápido, para redes locais rápidas</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 9. Exemplos Avançados -->
+    <section id="exemplos-avancados" class="tutorial-section">
+      <h2>9. Exemplos Avançados de Uso</h2>
+      <pre><code>
+# Scan rápido com OS detection e versão dos serviços
+sudo nmap -T4 -A -v 192.168.1.1
+
+# Scan stealth de todas as portas TCP no host
+sudo nmap -sS -p- 192.168.1.1
+
+# Scan UDP nas portas padrão + script de vulnerabilidade
+sudo nmap -sU --script vuln 192.168.1.1
+
+# Ping scan para descobrir hosts ativos na rede
+nmap -sn 192.168.1.0/24
+
+# Escanear portas específicas e salvar o resultado em arquivo
+sudo nmap -p 22,80,443 -oN resultado_scan.txt 192.168.1.1
+      </code></pre>
+    </section>
+
+    <!-- 10. Dicas e boas práticas -->
+    <section id="dicas-nmap" class="tutorial-section">
+      <h2>10. Dicas e Boas Práticas</h2>
+      <ul>
+        <li>Execute varreduras com privilégios de administrador (sudo) para mais opções e resultados completos.</li>
+        <li>Use o parâmetro <code>-oN</code> ou <code>-oX</code> para salvar os resultados em arquivos.</li>
+        <li>Evite escanear redes que você não tenha autorização para evitar problemas legais.</li>
+        <li>Combine flags para ajustar a varredura ao seu objetivo.</li>
+        <li>Use a opção <code>--script</code> para rodar scripts específicos para descobrir vulnerabilidades.</li>
+        <li>Pratique em ambientes controlados e laboratórios antes de usar em produção.</li>
+      </ul>
+    </section>
+
+    <a href="index.html" class="btn-secondary" aria-label="Voltar para Home">← Voltar para Home</a>
+  </main>
+
+  <footer>
+    <p>© 2025 Suporte Técnico | Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Executar - Guia Completo para Suporte Técnico</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      line-height: 1.6;
+      background-color: #f9fafb;
+      color: #1e293b;
+      padding: 20px;
+      max-width: 960px;
+      margin: auto;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Montserrat", sans-serif;
+      margin-bottom: 0.8rem;
+      color: #2563eb;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      border-bottom: 3px solid #60a5fa;
+      padding-bottom: 0.3rem;
+      margin-top: 2rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+    }
+
+    p.intro {
+      font-size: 1.15rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+
+    ul {
+      margin-left: 1.3rem;
+      margin-bottom: 1.2rem;
+      user-select: text;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      user-select: text;
+    }
+
+    th,
+    td {
+      padding: 0.7rem 1rem;
+      border: 1px solid #ddd;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #3b82f6;
+      color: white;
+      user-select: none;
+    }
+
+    a.btn-secondary {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    a.btn-secondary:hover,
+    a.btn-secondary:focus {
+      background-color: #1e40af;
+      outline: none;
+    }
+
+    /* Navegação simples */
+    nav {
+      background-color: #1e293b;
+      padding: 10px 20px;
+      margin-bottom: 2rem;
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav ul li a {
+      color: #f3f4f6;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus,
+    nav ul li a.active {
+      background-color: #3b82f6;
+      outline: none;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      user-select: none;
+    }
+
+    /* Responsivo */
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav role="navigation" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="powershell.html">PowerShell</a></li>
+      <li><a href="cmd.html">CMD</a></li>
+      <li><a href="executar.html" class="active" aria-current="page">Executar</a></li>
+      <li><a href="redes.html">Redes</a></li>
+      <li><a href="sintaxes.html">Sintaxes & Flags</a></li>
+      <li><a href="linux.html">Linux</a></li>
+      <li><a href="nmap.html">Nmap</a></li>
+    </ul>
+  </nav>
+
+  <main role="main" tabindex="-1">
+    <h1>Executar - Guia Completo para Suporte Técnico</h1>
+
+    <p class="intro">
+      A caixa de diálogo Executar do Windows permite abrir programas, pastas, documentos e configurações do sistema rapidamente, usando comandos e atalhos. Esta seção lista os principais comandos e explica seu uso para agilizar o suporte técnico.
+    </p>
+
+    <!-- 1. Como abrir a caixa Executar -->
+    <section id="como-abrir" class="tutorial-section">
+      <h2>1. Como Abrir a Caixa Executar</h2>
+      <ul>
+        <li>Pressione <kbd>Win + R</kbd> no teclado para abrir a caixa Executar.</li>
+        <li>Também pode ser acessada pelo menu Iniciar > Executar (em versões antigas do Windows).</li>
+      </ul>
+    </section>
+
+    <!-- 2. Comandos Executar mais usados -->
+    <section id="comandos-executar" class="tutorial-section">
+      <h2>2. Comandos Executar mais usados</h2>
+      <table>
+        <thead>
+          <tr><th>Comando</th><th>Descrição</th><th>O que abre</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>cmd</code></td><td>Abre o Prompt de Comando</td><td>Prompt de Comando</td></tr>
+          <tr><td><code>powershell</code></td><td>Abre o PowerShell</td><td>PowerShell</td></tr>
+          <tr><td><code>notepad</code></td><td>Abre o Bloco de Notas</td><td>Editor de texto</td></tr>
+          <tr><td><code>explorer</code></td><td>Abre o Windows Explorer</td><td>Gerenciador de arquivos</td></tr>
+          <tr><td><code>control</code></td><td>Abre o Painel de Controle</td><td>Painel de Controle</td></tr>
+          <tr><td><code>regedit</code></td><td>Abre o Editor de Registro</td><td>Editor de Registro do Windows</td></tr>
+          <tr><td><code>msconfig</code></td><td>Abre a Configuração do Sistema</td><td>Configuração de inicialização e serviços</td></tr>
+          <tr><td><code>services.msc</code></td><td>Abre o Gerenciador de Serviços</td><td>Serviços do Windows</td></tr>
+          <tr><td><code>eventvwr</code></td><td>Abre o Visualizador de Eventos</td><td>Logs e eventos do sistema</td></tr>
+          <tr><td><code>taskmgr</code></td><td>Abre o Gerenciador de Tarefas</td><td>Gerenciador de processos</td></tr>
+          <tr><td><code>calc</code></td><td>Abre a Calculadora</td><td>Calculadora do Windows</td></tr>
+          <tr><td><code>mspaint</code></td><td>Abre o Paint</td><td>Editor de imagens básico</td></tr>
+          <tr><td><code>dxdiag</code></td><td>Abre a ferramenta de diagnóstico DirectX</td><td>Diagnóstico de hardware gráfico</td></tr>
+          <tr><td><code>ncpa.cpl</code></td><td>Abre conexões de rede</td><td>Configuração de rede</td></tr>
+          <tr><td><code>appwiz.cpl</code></td><td>Abre Programas e Recursos</td><td>Desinstalar programas</td></tr>
+          <tr><td><code>control printers</code></td><td>Abre dispositivos e impressoras</td><td>Gerenciamento de impressoras</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. Dicas para uso avançado -->
+    <section id="dicas-avancadas" class="tutorial-section">
+      <h2>3. Dicas para Uso Avançado da Caixa Executar</h2>
+      <ul>
+        <li>Você pode abrir qualquer caminho de arquivo ou pasta diretamente, ex: <code>C:\Windows\System32</code>.</li>
+        <li>É possível executar programas com parâmetros, ex: <code>notepad arquivo.txt</code>.</li>
+        <li>Comandos administrativos: para abrir com privilégios de administrador, pressione <kbd>Ctrl + Shift + Enter</kbd> após digitar o comando.</li>
+        <li>Use nomes curtos de programas para acesso rápido, ex: <code>calc</code>, <code>mspaint</code>, <code>control</code>.</li>
+        <li>O histórico da caixa Executar armazena comandos usados recentemente, acessível com as setas do teclado.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Comandos adicionais úteis -->
+    <section id="comandos-adicionais" class="tutorial-section">
+      <h2>4. Comandos Adicionais Úteis</h2>
+      <ul>
+        <li><code>cleanmgr</code> — abre a Limpeza de Disco para liberar espaço.</li>
+        <li><code>diskmgmt.msc</code> — abre o Gerenciamento de Disco para partições.</li>
+        <li><code>gpedit.msc</code> — abre o Editor de Diretiva de Grupo (versões Pro do Windows).</li>
+        <li><code>perfmon</code> — abre o Monitor de Desempenho.</li>
+        <li><code>msinfo32</code> — abre Informações do Sistema.</li>
+        <li><code>powercfg.cpl</code> — abre opções de energia.</li>
+        <li><code>control userpasswords2</code> — gerencia contas de usuário avançado.</li>
+      </ul>
+    </section>
+
+    <a href="index.html" class="btn-secondary" aria-label="Voltar para Home">← Voltar para Home</a>
+  </main>
+
+  <footer>
+    <p>© 2025 Suporte Técnico | Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
